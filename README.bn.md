@@ -27,7 +27,7 @@
 Install the skill chat-kit from https://github.com/tirbik-apps/claude-chat-kit (folder skill/chat-kit) into my personal skills. Show me the SKILL.md first.
 ```
 
-**ChatGPT বা অন্য AI।** একটা project বানিয়ে তার instructions-এ [skill-এর লেখাটা](skill/chat-kit/SKILL.md) পেস্ট করুন। সরাসরি skill দেওয়া যায় [শুধু Business, Enterprise, Healthcare আর Edu-তে](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)।
+**ChatGPT বা অন্য AI।** [ছোট লেখাটা](skill/short.md) একবার ChatGPT-র [custom instructions](https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt)-এ বসান: Settings, "Personalization" (ফোনের অ্যাপে "Customize ChatGPT")। তারপর নতুন সব চ্যাটেই কাজ করবে, ফ্রিতেও। চ্যাটের ভেতরে পেস্ট করলে শুধু ওই চ্যাটেই কাজ করে।
 
 **কাজ করছে কি না?** লিখুন "আমার দোকানের জন্য একটা অ্যাপ বানাও"। skill থাকলে লম্বা তালিকা না, বড়জোর দুইটা ছোট প্রশ্ন আসবে।
 

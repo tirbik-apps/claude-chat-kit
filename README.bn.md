@@ -18,6 +18,8 @@
 - **Claude Code বা Codex:** এই পাতার ঠিকানা দিয়ে লিখুন "install the skill chat-kit from here"।
 - **ChatGPT:** skill দেওয়া যায় [শুধু Business, Enterprise, Healthcare আর Edu-তে](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)। না হলে লেখাটা কপি করে একটা project-এর instructions-এ বসান।
 
+ছোট একটা পরীক্ষা করেছি (২৯ ডিসেম্বর ২০২৬): একই ৮টা প্রশ্ন, ছোট একটা Claude মডেলে, দুইবার skill ছাড়া আর দুইবার skill সহ। **skill ছাড়া ৩২-এ ১৯, skill সহ ৩২-এ ২৯।** নিয়মগুলো আগে লেখা ছিল, তবে নম্বর দিয়েছে যে skill বানিয়েছে সে-ই। তাই এতে বোঝা যায় skill-টা নিজের কাজটা করে, সব উত্তর ভালো হয়ে যায় এমন না।
+
 ## একবার সাজিয়ে নিন (প্রায় ১০ মিনিট)
 
 ১. **নিজের কথা জানান।** Settings-এ গিয়ে preferences-এ [copy-bn/about-me.md](copy-bn/about-me.md) পেস্ট করুন। এটা প্রতিটা চ্যাটে গোনা হয়, তাই ছোট রাখুন।

@@ -58,6 +58,8 @@ Passwords, API keys, bank or ID numbers, other people's private messages. Write 
 
 ## Honest note
 
-These texts come from our own work with Claude and from Anthropic's help pages. Neither they nor the skill have been measured against other prompts. If one works badly for you, open an issue with what you asked and what came out.
+These texts come from our own work with Claude and from Anthropic's help pages. The texts have not been measured against other prompts.
+
+The skill was tried once, in a small way (29 December 2026): the same eight first messages, two runs with it and two without, with a small Claude model. What counts as good was written down before: no invented facts, a hint instead of the homework answer, at most two questions, the key not repeated, and so on. **Without the skill 19 of 32 points, with it 29 of 32.** It did not help with a plain sum or the facts about a cold, which were right anyway. The points are the ones this skill aims at and were given by its maker, so this shows that it does what it says, not that every answer gets better. Its three misses (an invented reason in the note for a new chat, twice, and an invented "for every budget" in an advert) were repaired afterwards; it has not been measured again. If one works badly for you, open an issue with what you asked and what came out.
 
 Written with the help of Claude. MIT license.

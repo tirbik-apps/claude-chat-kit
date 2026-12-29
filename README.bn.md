@@ -14,11 +14,11 @@
 
 [skill](skill/chat-kit/SKILL.md) হিসেবে দিলে এই কাজগুলো AI নিজেই করে: যা জানা দরকার ছোট করে জিজ্ঞেস করে, উত্তর বলে না দিয়ে শেখায়, নিজের কথা যাচাই করে, আর নতুন চ্যাটের জন্য নোট লেখে। আপনাকে কোনো ঘর পূরণ করতে হয় না।
 
-**Claude চ্যাট (ওয়েব, ফোন, কম্পিউটার; ফ্রিতেও)।** এখানে শুধু লিংক দিলে হয় না, তবে একবারই করতে হয়, ২ মিনিটের মতো:
+**Claude চ্যাট (ব্রাউজারে; ফ্রিতেও)।** এখানে শুধু লিংক দিলে হয় না, তবে একবারই করতে হয়, ২ মিনিটের মতো:
 
 1. [chat-kit.zip](https://github.com/tirbik-apps/claude-chat-kit/raw/main/skill/chat-kit.zip) নামান। খুলবেন না।
-2. Claude-এ Settings, Capabilities-এ গিয়ে "Code execution and file creation" চালু করুন।
-3. [skill-এর পাতা](https://claude.ai/customize/skills/yours) খুলুন। +, "Create skill", "Upload a skill" চেপে ZIP ফাইলটা দিন। মেনুতে "Plugins" থাকলে সেখানে "Add" চাপুন।
+2. Claude-এ Settings, Capabilities-এ গিয়ে "Code execution and file creation" চালু করুন (নামটা "Create and edit files"-ও হতে পারে)।
+3. [Plugins পাতা](https://claude.ai/plugins) খুলুন। "Add", "Upload plugin" চেপে ZIP ফাইলটা দিন। মেনুতে "Customize" লেখা থাকলে: Skills, +, "Create skill", "Upload a skill"।
 4. নতুন চ্যাট খুলে আগের মতোই লিখুন।
 
 **Claude Code বা Codex।** এটা পেস্ট করুন, বাকিটা AI করবে:

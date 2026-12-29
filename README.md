@@ -14,11 +14,11 @@ To keep your own copy: the green **Code** button, **Download ZIP**, unpack, open
 
 As a [skill](skill/chat-kit/SKILL.md) the AI does the kit's work itself: it asks for what is missing in one short message, teaches instead of giving the answer, checks its own facts, and writes the note for a new chat. You fill in nothing.
 
-**Claude chat (web, phone, computer; the free plan too).** A link is not enough here, but it takes only two minutes, once:
+**Claude chat (in the browser; the free plan too).** A link is not enough here, but it takes only two minutes, once:
 
 1. Download [chat-kit.zip](https://github.com/tirbik-apps/claude-chat-kit/raw/main/skill/chat-kit.zip). Do not unpack it.
-2. In Claude: Settings, Capabilities, switch on "Code execution and file creation".
-3. Open [your skills](https://claude.ai/customize/skills/yours), press +, "Create skill", "Upload a skill", choose the ZIP. If your menu has "Plugins" instead, press "Add" there. ([Claude's own help](https://support.claude.com/en/articles/12512180-using-skills-in-claude))
+2. In Claude: Settings, Capabilities, switch on "Code execution and file creation" (it may be called "Create and edit files").
+3. Open [Plugins](https://claude.ai/plugins), press "Add", "Upload plugin", choose the ZIP. If your menu says "Customize" instead: Skills, +, "Create skill", "Upload a skill". ([Claude's own help](https://support.claude.com/en/articles/12512180-using-skills-in-claude))
 4. Start a new chat and write as always.
 
 **Claude Code or Codex.** Paste this, the AI does the rest:

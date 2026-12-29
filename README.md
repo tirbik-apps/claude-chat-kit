@@ -4,7 +4,9 @@ For people who use the **free Claude chat** (web, phone or desktop app) and want
 
 [বাংলায় পড়ুন](README.bn.md) · Not made by or connected to Anthropic · Facts checked on 29 December 2026; plans change, so look at [the pricing page](https://claude.com/pricing) too. Claude is [for people of 18 and over](https://support.claude.com/en/articles/8114491-getting-started-with-claude).
 
-**Easiest way:** download this folder and open `index.html`. Choose, fill in a few blanks, copy. Nothing you type leaves the page.
+**[Open the kit](https://tirbik-apps.github.io/claude-chat-kit/)** on a phone or computer. Choose, fill in a few blanks, copy, paste into Claude. Always the newest version, no account, and nothing you type leaves the page.
+
+To keep your own copy: the green **Code** button, **Download ZIP**, unpack, open `index.html`.
 
 ![The page: a list of tasks, blanks to fill, and the finished text](docs/page.png)
 

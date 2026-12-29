@@ -41,7 +41,8 @@ textarea{display:block;width:100%;min-height:48px;border:1px solid var(--edge);b
 #claude{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;font-weight:600}
 #said{display:block;min-height:26px;margin-top:8px;color:var(--soft)}
 .then{border-top:1px solid var(--line);margin-top:14px;padding-top:16px}.then p{margin:4px 0 0}
-#skill{max-width:1232px;margin:24px auto 0}#skill p{margin:0 0 14px;max-width:75ch}#skill ol,#skill ul{margin:16px 0 0;padding-left:22px;max-width:85ch}#skill li{margin:6px 0}#get{display:inline-flex;align-items:center;min-height:44px;padding:8px 22px;border-radius:8px;background:var(--key);color:#fff;font-weight:600;text-decoration:none}#get:hover{background:var(--keyhi)}#read{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;font-weight:600}
+#skill{max-width:1232px;margin:24px auto 0}#skill p{margin:0 0 14px;max-width:80ch}#ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:20px 0}#ways>div{display:flex;flex-direction:column;border-top:3px solid var(--key);padding-top:14px}#ways h3{margin:0;font-size:17px;line-height:1.35}#ways p{color:var(--soft)}#ways ol{margin:0 0 18px;padding-left:22px}#ways li{margin:7px 0}.do{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ways .say{width:100%;margin:0 0 4px;padding:10px 12px;background:var(--tint);color:var(--ink);border-radius:8px;overflow-wrap:anywhere}#skill .main,#skill .do button{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--key);border-radius:8px;background:var(--key);color:#fff;font-weight:600;text-decoration:none}#skill .main:hover,#skill .do button:hover{background:var(--keyhi)}.also{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;font-weight:600}
+@media(max-width:900px){#ways{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1280px){#skill{margin:24px 24px 0}}
 a{color:inherit;text-underline-offset:3px}
 footer{padding-top:28px;padding-bottom:48px;color:var(--soft)}footer p{margin:6px 0;max-width:80ch}
@@ -57,6 +58,7 @@ footer{padding-top:28px;padding-bottom:48px;color:var(--soft)}footer p{margin:6p
 <section id="skill" class="sheet" aria-labelledby="skillname"></section>
 <footer><p><a id="guide"></a></p><p id="safe"></p><p id="not"></p></footer>
 <script src="kit.js"></script>
+<script src="skill/text.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

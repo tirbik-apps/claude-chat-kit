@@ -14,9 +14,24 @@ To keep your own copy: the green **Code** button, **Download ZIP**, unpack, open
 
 As a [skill](skill/chat-kit/SKILL.md) the AI does the kit's work itself: it asks for what is missing in one short message, teaches instead of giving the answer, checks its own facts, and writes the note for a new chat. You fill in nothing.
 
-- **Claude chat, also on the free plan:** download [chat-kit.zip](skill/chat-kit.zip), switch on "Code execution and file creation" in Settings, Capabilities, and [upload it as a skill](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
-- **Claude Code or Codex:** give it this page's address and write "install the skill chat-kit from here". By hand: copy the folder `skill/chat-kit` into `~/.claude/skills/` or, for Codex, `~/.agents/skills/`.
-- **ChatGPT:** uploading skills is [for Business, Enterprise, Healthcare and Edu](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). On other plans copy the text into the instructions of a project.
+**Claude chat (web, phone, computer; the free plan too).** A link is not enough here, but it takes only two minutes, once:
+
+1. Download [chat-kit.zip](https://github.com/tirbik-apps/claude-chat-kit/raw/main/skill/chat-kit.zip). Do not unpack it.
+2. In Claude: Settings, Capabilities, switch on "Code execution and file creation".
+3. Open [your skills](https://claude.ai/customize/skills/yours), press +, "Create skill", "Upload a skill", choose the ZIP. If your menu has "Plugins" instead, press "Add" there. ([Claude's own help](https://support.claude.com/en/articles/12512180-using-skills-in-claude))
+4. Start a new chat and write as always.
+
+**Claude Code or Codex.** Paste this, the AI does the rest:
+
+```
+Install the skill chat-kit from https://github.com/tirbik-apps/claude-chat-kit (folder skill/chat-kit) into my personal skills. Show me the SKILL.md first.
+```
+
+By hand: copy the folder `skill/chat-kit` into `~/.claude/skills/` or, for Codex, `~/.agents/skills/`.
+
+**ChatGPT and others.** Uploading skills is [for Business, Enterprise, Healthcare and Edu](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). On other plans make a project and paste the [text of the skill](skill/chat-kit/SKILL.md) into its instructions.
+
+**Does it work?** Write "Make me an app for my shop". With the skill you get at most two short questions, not a long list.
 
 ## Set it up once (about 10 minutes)
 

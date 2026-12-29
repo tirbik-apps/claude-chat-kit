@@ -14,6 +14,8 @@ for (const [l, dir] of [['en', 'copy'], ['bn', 'copy-bn']]) {
   h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(0x5c21, 12); h.writeUInt32LE(crc, 14); h.writeUInt32LE(b.length, 18); h.writeUInt32LE(b.length, 22); h.writeUInt16LE(n.length, 26);
   d.writeUInt32LE(0x02014b50, 0); d.writeUInt16LE(20, 4); d.writeUInt16LE(20, 6); d.writeUInt16LE(0x5c21, 14); d.writeUInt32LE(crc, 16); d.writeUInt32LE(b.length, 20); d.writeUInt32LE(b.length, 24); d.writeUInt16LE(n.length, 28);
   z.writeUInt32LE(0x06054b50, 0); z.writeUInt16LE(1, 8); z.writeUInt16LE(1, 10); z.writeUInt32LE(46 + n.length, 12); z.writeUInt32LE(30 + n.length + b.length, 16);
+  // The same text for the button "Copy the text", without the head that only skills need.
+  const js = '// Written by make.js from chat-kit/SKILL.md\nconst SKILL = ' + JSON.stringify(src.split('---\n').slice(2).join('---\n').trim()) + ';\n', jf = path.join(__dirname, 'skill/text.js'); if (process.argv[2] === '--check') assert.equal(fs.readFileSync(jf, 'utf8').replace(/\r/g, ''), js, 'skill/text.js is old: run node make.js'); else fs.writeFileSync(jf, js);
   const zip = Buffer.concat([h, n, b, d, n, z]), f = path.join(__dirname, 'skill/chat-kit.zip'); if (process.argv[2] === '--check') assert(zip.equals(fs.readFileSync(f)), 'the ZIP is old: run node make.js'); else fs.writeFileSync(f, zip);
 }
 assert.equal(K.fill(K.en.items[0], { want: ' ' }), ''); assert(!/Not:|\{/.test(K.fill(K.en.items[0], { want: 'x' })));

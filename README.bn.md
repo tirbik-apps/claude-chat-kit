@@ -14,9 +14,22 @@
 
 [skill](skill/chat-kit/SKILL.md) হিসেবে দিলে এই কাজগুলো AI নিজেই করে: যা জানা দরকার ছোট করে জিজ্ঞেস করে, উত্তর বলে না দিয়ে শেখায়, নিজের কথা যাচাই করে, আর নতুন চ্যাটের জন্য নোট লেখে। আপনাকে কোনো ঘর পূরণ করতে হয় না।
 
-- **Claude চ্যাট, ফ্রিতেও:** [chat-kit.zip](skill/chat-kit.zip) নামান। Settings, Capabilities-এ "Code execution and file creation" চালু করুন। তারপর [skill হিসেবে দিন](https://support.claude.com/en/articles/12512180-using-skills-in-claude)।
-- **Claude Code বা Codex:** এই পাতার ঠিকানা দিয়ে লিখুন "install the skill chat-kit from here"।
-- **ChatGPT:** skill দেওয়া যায় [শুধু Business, Enterprise, Healthcare আর Edu-তে](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)। না হলে লেখাটা কপি করে একটা project-এর instructions-এ বসান।
+**Claude চ্যাট (ওয়েব, ফোন, কম্পিউটার; ফ্রিতেও)।** এখানে শুধু লিংক দিলে হয় না, তবে একবারই করতে হয়, ২ মিনিটের মতো:
+
+1. [chat-kit.zip](https://github.com/tirbik-apps/claude-chat-kit/raw/main/skill/chat-kit.zip) নামান। খুলবেন না।
+2. Claude-এ Settings, Capabilities-এ গিয়ে "Code execution and file creation" চালু করুন।
+3. [skill-এর পাতা](https://claude.ai/customize/skills/yours) খুলুন। +, "Create skill", "Upload a skill" চেপে ZIP ফাইলটা দিন। মেনুতে "Plugins" থাকলে সেখানে "Add" চাপুন।
+4. নতুন চ্যাট খুলে আগের মতোই লিখুন।
+
+**Claude Code বা Codex।** এটা পেস্ট করুন, বাকিটা AI করবে:
+
+```
+Install the skill chat-kit from https://github.com/tirbik-apps/claude-chat-kit (folder skill/chat-kit) into my personal skills. Show me the SKILL.md first.
+```
+
+**ChatGPT বা অন্য AI।** একটা project বানিয়ে তার instructions-এ [skill-এর লেখাটা](skill/chat-kit/SKILL.md) পেস্ট করুন। সরাসরি skill দেওয়া যায় [শুধু Business, Enterprise, Healthcare আর Edu-তে](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)।
+
+**কাজ করছে কি না?** লিখুন "আমার দোকানের জন্য একটা অ্যাপ বানাও"। skill থাকলে লম্বা তালিকা না, বড়জোর দুইটা ছোট প্রশ্ন আসবে।
 
 ছোট একটা পরীক্ষা করেছি (২৯ ডিসেম্বর ২০২৬): একই ৮টা প্রশ্ন, ছোট একটা Claude মডেলে, দুইবার skill ছাড়া আর দুইবার skill সহ। **skill ছাড়া ৩২-এ ১৯, skill সহ ৩২-এ ২৯।** নিয়মগুলো আগে লেখা ছিল, তবে নম্বর দিয়েছে যে skill বানিয়েছে সে-ই। তাই এতে বোঝা যায় skill-টা নিজের কাজটা করে, সব উত্তর ভালো হয়ে যায় এমন না।
 

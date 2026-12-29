@@ -12,16 +12,18 @@
     const lines = item.text.split('\n').filter(l => (l.match(/\{\w+\}/g) || []).every(x => (v[x.slice(1, -1)] || '').trim()));
     lines.forEach((l, i) => { if (i) box.append('\n'); l.split(/(\{\w+\})/).forEach(s => box.append(/^\{\w+\}$/.test(s) ? el('mark', { textContent: v[s.slice(1, -1)].trim() }) : s)); });
   }
+  async function toClip(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const a = el('textarea', { value: t }); document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } }
   async function copy(item) {
-    const t = K.fill(item, vals[now] || {}); let ok = true;
-    try { await navigator.clipboard.writeText(t); } catch (e) { const a = el('textarea', { value: t }); document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); $('copy').focus(); }
+    const ok = await toClip(K.fill(item, vals[now] || {})); $('copy').focus();
     $('said').textContent = ok ? K[lang].ui.copied : K[lang].ui.byhand;
   }
   function draw() {
     const u = K[lang].ui, item = K[lang].items.find(i => i.id === now), v = vals[now] = vals[now] || {}; document.documentElement.lang = lang;
     for (const k of ['sub', 'pick', 'safe', 'not']) $(k).textContent = u[k];
     const SRC = 'https://github.com/tirbik-apps/claude-chat-kit';
-    $('skill').replaceChildren(el('h2', { id: 'skillname', textContent: u.skill }), el('p', { textContent: u.skillWhy }), el('div', { className: 'go' }, el('a', { id: 'get', href: 'skill/chat-kit.zip', download: 'chat-kit.zip', textContent: u.skillGet }), el('a', { id: 'read', href: SRC + '/blob/main/skill/chat-kit/SKILL.md', textContent: u.skillText })), el('ul', {}, ...u.skillHow.map(t => el('li', { textContent: t }))));
+    const say = 'Install the skill chat-kit from ' + SRC + ' (folder skill/chat-kit) into my personal skills. Show me the SKILL.md first.', take = (id, name, text) => el('button', { type: 'button', id, textContent: name, onclick: async e => { const b = e.currentTarget, ok = await toClip(text); b.textContent = ok ? u.skillDone : u.byhand; b.focus(); } });
+    const does = [[el('a', { id: 'get', className: 'main', href: 'skill/chat-kit.zip', download: 'chat-kit.zip', textContent: u.skillGet }), el('a', { id: 'up', className: 'also', href: 'https://claude.ai/customize/skills/yours', target: '_blank', rel: 'noopener noreferrer', textContent: u.skillPage })], [el('p', { className: 'say', lang: 'en', textContent: say }), take('say', u.skillSay, say)], [take('take', u.skillCopy, SKILL)]];
+    $('skill').replaceChildren(el('h2', { id: 'skillname', textContent: u.skill }), el('p', { textContent: u.skillWhy }), el('div', { id: 'ways' }, ...u.skillHow.map(([name, what, steps], i) => el('div', {}, el('h3', { textContent: name }), el('p', { textContent: what }), el('ol', {}, ...steps.map(t => el('li', { textContent: t }))), el('div', { className: 'do' }, ...does[i])))), el('p', { textContent: u.skillTry }), el('a', { id: 'read', className: 'also', href: SRC + '/blob/main/skill/chat-kit/SKILL.md', textContent: u.skillText }));
     $('lang').textContent = lang === 'en' ? 'বাংলা' : 'English'; $('guide').textContent = u.open; $('guide').href = 'https://github.com/tirbik-apps/claude-chat-kit/blob/main/' + (lang === 'bn' ? 'README.bn.md' : 'README.md');
     $('list').replaceChildren(...K[lang].items.map(i => { const b = el('button', { type: 'button', id: 'i-' + i.id, onclick: () => { now = i.id; try { history.replaceState(null, '', '#' + now); } catch (e) {} draw(); $('i-' + now).focus({ preventScroll: true }); if (innerWidth <= 700) $(i.blanks.length ? 'work' : 'msg').scrollIntoView(); } }, icon(i.id), i.name); b.setAttribute('aria-pressed', i.id === now); return b; }));
     const put = f => { for (const b of item.blanks) v[b[0]] = f(b); draw(); };

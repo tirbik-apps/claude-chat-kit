@@ -29,7 +29,7 @@ Install the skill chat-kit from https://github.com/tirbik-apps/claude-chat-kit (
 
 By hand: copy the folder `skill/chat-kit` into `~/.claude/skills/` or, for Codex, `~/.codex/skills/`.
 
-**ChatGPT and others.** Copy the [short text](skill/short.md) once into ChatGPT's [custom instructions](https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt): Settings, "Personalization" (in the phone app "Customize ChatGPT"). It then counts in every new chat. It is short because the free plan keeps 1,500 letters there. Pasted into a chat it would count only in that chat. Real skills can be uploaded [on Business, Enterprise, Healthcare and Edu](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+**ChatGPT and others.** Copy the [short text](skill/short.md) once into ChatGPT's [custom instructions](https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt): Settings, "Personalization" (in the phone app "Customize ChatGPT"). It then counts in every new chat. If you have a text of your own there, keep it and paste this below; the free plan keeps 1,500 letters in all. Tried on a free account (29 December 2026): asked for a shop app it gave a plan of five lines and one question, and for homework it offered help instead of the answer; without the text the same homework got the answer at once. Pasted into a chat it would count only in that chat. Real skills can be uploaded [on Business, Enterprise, Healthcare and Edu](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
 
 **Does it work?** Write "Make me an app for my shop". With the skill you get at most two short questions, not a long list.
 

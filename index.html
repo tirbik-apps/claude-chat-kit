@@ -5,72 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Chat Kit: better answers from the free Claude chat</title>
 <meta name="description" content="Fill in a few blanks and copy a clear message for the free Claude chat. English and Bangla, nothing is sent anywhere.">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#262f5c">
 <style>
-:root{--desk:#e6e3f0;--paper:#fff;--ink:#221c3a;--soft:#5b5475;--line:#c9c3dd;--key:#4b3696;--mark:#ffe98a}
+:root{color-scheme:light dark;--desk:#eef0f4;--paper:#fff;--ink:#171b2b;--soft:#535a70;--line:#d7dbe5;--edge:#828aa1;--key:#262f5c;--keyhi:#36427c;--mark:#ffe26b;--markink:#171b2b;--tint:#f5f6fa;--sel:#262f5c;--selink:#fff}
+@media(prefers-color-scheme:dark){:root{--desk:#0f121c;--paper:#181c2a;--ink:#e9ebf4;--soft:#a9b0c6;--line:#2c3246;--edge:#717a96;--key:#4a59a8;--keyhi:#5a6abf;--mark:#ffe26b;--markink:#171b2b;--tint:#202538;--sel:#e9ebf4;--selink:#171b2b}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.6 "Segoe UI","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif}
-header,main,footer{max-width:1080px;margin:0 auto;padding:0 20px}
-header{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:end;padding-top:28px;padding-bottom:22px}
-h1{margin:0;font-size:32px;line-height:1.15}header p{margin:6px 0 0;color:var(--soft)}
-main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
-h2{font-size:19px;margin:0 0 10px}
-button,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;cursor:pointer;border-radius:6px}
-#lang{border:1px solid var(--soft);background:var(--paper);padding:6px 14px}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.6 "Segoe UI Variable Text","Segoe UI","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif}
+header,main,footer{max-width:1280px;margin:0 auto;padding:0 24px}
+header{display:flex;gap:14px;align-items:center;padding-top:20px;padding-bottom:20px}header img{flex:none}header div{flex:1;min-width:0}
+h1{margin:0;font-size:25px;line-height:1.15;font-weight:700}header p{margin:3px 0 0;color:var(--soft)}
+main{display:grid;grid-template-columns:248px minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+h2{font-size:19px;line-height:1.3;margin:0 0 4px}
+button,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border-radius:8px;border:1px solid var(--edge);background:var(--paper);padding:8px 16px;font-weight:600}button:hover{border-color:var(--ink);background:var(--tint)}
+:focus-visible{outline:3px solid #6a7be0;outline-offset:2px}
+nav h2{font-size:15px;color:var(--soft);margin:0 0 8px 12px}
 #list{display:flex;flex-direction:column;gap:2px}
-#list button{border:0;background:none;text-align:left;padding:9px 12px}
-#list button:hover{background:#d9d4e8}#list button[aria-pressed=true]{background:var(--key);color:#fff}
-#work{background:var(--paper);padding:26px;border-radius:6px}
-#work>p{margin:0 0 16px;color:var(--soft)}
-label{display:block;font-weight:600;margin:14px 0 4px}
-textarea{width:100%;min-height:48px;border:1px solid var(--soft);border-radius:6px;padding:10px 12px;resize:vertical;field-sizing:content}
-::placeholder{color:#6f6889;opacity:1}
-:focus-visible{outline:3px solid var(--key);outline-offset:2px}
-#text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px;padding:16px;border-left:4px solid var(--key);background:#f5f3fb}
-#text mark{background:var(--mark);color:inherit}
+#list button{display:flex;gap:12px;align-items:center;border:0;background:none;text-align:left;padding:9px 12px;font-weight:500;line-height:1.35}
+#list svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#list button:hover{background:var(--line)}#list button[aria-pressed=true]{background:var(--sel);color:var(--selink)}
+.sheet{background:var(--paper);padding:26px;border-radius:12px;border:1px solid var(--line)}
+.why{margin:0 0 6px;color:var(--soft)}
+label{display:block;font-weight:600;margin:18px 0 5px}
+textarea{display:block;width:100%;min-height:48px;border:1px solid var(--edge);border-radius:8px;background:var(--paper);padding:10px 12px;resize:vertical;field-sizing:content}
+::placeholder{color:var(--soft);opacity:1}
+#small{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+/* the message as it will be sent, what you wrote stands out as with a marker pen */
+#msg{position:sticky;top:20px}
+#text{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 18px;padding:18px 20px;border-radius:14px 14px 4px 14px;background:var(--tint);min-height:150px;line-height:1.75}
+#text mark{background:var(--mark);color:var(--markink);padding:1px 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #text.none{color:var(--soft)}
-#copy{background:var(--key);border:0;color:#fff;padding:8px 20px}#copy:disabled{background:#8d86a6;cursor:default}
-#said{margin-left:12px}
-#work h2{margin-top:28px}
-footer{padding-top:22px;padding-bottom:44px;color:var(--soft)}footer a,main a{color:var(--key)}footer p{margin:6px 0}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:16px}header,main,footer{padding-left:14px;padding-right:14px}#work{padding:18px}#said{display:block;margin:10px 0 0}}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#copy{background:var(--key);border-color:var(--key);color:#fff;padding:8px 22px}#copy:hover{background:var(--keyhi)}#copy:disabled{background:var(--tint);border-color:var(--edge);color:var(--soft);cursor:default}
+#claude{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;font-weight:600}
+#said{display:block;min-height:26px;margin-top:8px;color:var(--soft)}
+.then{border-top:1px solid var(--line);margin-top:14px;padding-top:16px}.then p{margin:4px 0 0}
+a{color:inherit;text-underline-offset:3px}
+footer{padding-top:28px;padding-bottom:48px;color:var(--soft)}footer p{margin:6px 0;max-width:80ch}
+@media(max-width:1020px){main{grid-template-columns:220px minmax(0,1fr)}#msg{grid-column:2;position:static}}
+@media(max-width:700px){header,main,footer{padding-left:14px;padding-right:14px}main{display:block}nav{margin:0 0 16px}nav h2{margin-left:0}#list{display:grid;grid-template-columns:1fr 1fr;gap:8px}#list button{border:1px solid var(--line);background:var(--paper);padding:10px;align-items:flex-start}.sheet{padding:18px;margin-bottom:16px}h1{font-size:23px}}
+@media(max-width:350px){#list{grid-template-columns:1fr}}
+@media print{nav,#work,header button,.go,footer{display:none}main{display:block}.sheet{border:0;padding:0}}
 </style>
 </head>
 <body>
-<header><div><h1>Claude Chat Kit</h1><p id="sub"></p></div><button id="lang" type="button"></button></header>
-<main><nav aria-labelledby="pick"><h2 id="pick"></h2><div id="list"></div></nav><section id="work"></section></main>
+<header><img src="icon.svg" alt="" width="44" height="44"><div><h1>Claude Chat Kit</h1><p id="sub"></p></div><button id="lang" type="button"></button></header>
+<main><nav aria-labelledby="pick"><h2 id="pick"></h2><div id="list"></div></nav><section class="sheet" id="work"></section><section class="sheet" id="msg"></section></main>
 <footer><p><a id="guide"></a></p><p id="safe"></p><p id="not"></p></footer>
 <script src="kit.js"></script>
-<script>
-(function () {
-  'use strict';
-  const $ = id => document.getElementById(id), vals = {};
-  let lang = /^bn/.test(navigator.language || '') ? 'bn' : 'en', now = K.en.items.some(i => '#' + i.id === location.hash) ? location.hash.slice(1) : 'ask';
-  const el = (t, p, ...k) => { const n = document.createElement(t); Object.assign(n, p); n.append(...k); return n; };
-  // what was typed is marked inside the text, so that one sees what is one's own
-  function show(item) {
-    const v = vals[now] || {}, t = K.fill(item, v), box = $('text'); box.replaceChildren(); box.className = t ? '' : 'none'; $('copy').disabled = !t;
-    if (!t) { box.textContent = K[lang].ui.empty; return; }
-    const lines = item.text.split('\n').filter(l => (l.match(/\{\w+\}/g) || []).every(x => (v[x.slice(1, -1)] || '').trim()));
-    lines.forEach((l, i) => { if (i) box.append('\n'); l.split(/(\{\w+\})/).forEach(s => box.append(/^\{\w+\}$/.test(s) ? el('mark', { textContent: v[s.slice(1, -1)].trim() }) : s)); });
-  }
-  async function copy(item) {
-    const t = K.fill(item, vals[now] || {});
-    try { await navigator.clipboard.writeText(t); } catch (e) { const a = el('textarea', { value: t }); document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); $('copy').focus(); }
-    $('said').textContent = K[lang].ui.copied;
-  }
-  function draw() {
-    const u = K[lang].ui, item = K[lang].items.find(i => i.id === now); document.documentElement.lang = lang;
-    $('sub').textContent = u.sub; $('lang').textContent = lang === 'en' ? 'বাংলা' : 'English'; $('pick').textContent = u.pick; $('guide').textContent = u.open; $('guide').href = 'https://github.com/tirbik-apps/claude-chat-kit/blob/main/' + (lang === 'bn' ? 'README.bn.md' : 'README.md'); $('safe').textContent = u.safe; $('not').textContent = u.not;
-    $('list').replaceChildren(...K[lang].items.map(i => { const b = el('button', { type: 'button', id: 'i-' + i.id, textContent: i.name, onclick: () => { now = i.id; try { history.replaceState(null, '', '#' + now); } catch (e) {} draw(); $('i-' + now).focus({ preventScroll: true }); if (innerWidth <= 760) $('work').scrollIntoView(); } }); b.setAttribute('aria-pressed', i.id === now); return b; }));
-    const v = vals[now] = vals[now] || {};
-    $('work').replaceChildren(el('h2', { textContent: item.name, style: 'margin-top:0' }), el('p', { textContent: item.why }), ...item.blanks.flatMap(b => [el('label', { htmlFor: 'b-' + b[0], textContent: b[1] }), el('textarea', { id: 'b-' + b[0], rows: 1, value: v[b[0]] || '', placeholder: b[2], oninput: e => { v[b[0]] = e.target.value; $('said').textContent = ''; show(item); } })]),
-      el('h2', { textContent: u.text }), el('div', { id: 'text' }), el('button', { type: 'button', id: 'copy', textContent: u.copy, onclick: () => copy(item) }), el('span', { id: 'said', role: 'status' }), el('h2', { textContent: u.then }), el('div', { textContent: item.then }));
-    show(item);
-  }
-  $('lang').onclick = () => { lang = lang === 'en' ? 'bn' : 'en'; draw(); };
-  draw();
-})();
-</script>
+<script src="page.js"></script>
 </body>
 </html>

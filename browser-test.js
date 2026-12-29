@@ -13,13 +13,14 @@ const { chromium } = require(process.env.PW || 'playwright-core'), assert = requ
       for (const i of K[l].items) {
         await p.click('#i-' + i.id); assert.equal(await p.getAttribute('#i-' + i.id, 'aria-pressed'), 'true');
         if (i.blanks.length) { for (const b of i.blanks) await p.fill('#b-' + b[0], ''); assert(await p.locator('#copy').isDisabled()); assert.equal(await p.textContent('#text'), K[l].ui.empty); }
+        if (i.blanks.length) { await p.click('#example'); assert.equal(await p.textContent('#text'), K.fill(i, Object.fromEntries(i.blanks.map(b => [b[0], b[2]])))); await p.click('#clear'); assert(await p.locator('#copy').isDisabled()); }
         const v = {}; for (const b of i.blanks) { v[b[0]] = b[2] + ' <b>$&</b>'; await p.fill('#b-' + b[0], v[b[0]]); }
         assert.equal(await p.textContent('#text'), K.fill(i, v)); assert.equal(await p.locator('#text b').count(), 0); assert.equal(await p.locator('#text mark').count(), i.blanks.length);
         await p.click('#copy'); await p.waitForFunction(t => document.getElementById('said').textContent === t, K[l].ui.copied);
-        const o = await p.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button,textarea')].filter(e => e.getBoundingClientRect().height < 43).length, left: /\{\w+\}|undefined/.test(document.body.innerText) }));
+        const o = await p.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button,textarea')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43).length, left: /\{\w+\}|undefined/.test(document.body.innerText) }));
         assert.deepEqual([o.wide <= 0, o.small, o.left], [true, 0, false], l + W + i.id);
       }
-      if (W === 1200) { const i = K[l].items[0]; await p.click('#i-ask'); for (const b of i.blanks) await p.fill('#b-' + b[0], b[2]); await p.setViewportSize({ width: 1100, height: 900 }); await p.mouse.move(0, 0); await p.screenshot({ path: process.env.PICS ? path.join(__dirname, 'docs', l === 'bn' ? 'page-bn.png' : 'page.png') : path.join(dir, 'x.png'), fullPage: true }); }
+      if (W === 1200) { const i = K[l].items[0]; await p.click('#i-ask'); for (const b of i.blanks) await p.fill('#b-' + b[0], b[2]); await p.setViewportSize({ width: 1280, height: 860 }); await p.mouse.move(0, 0); await p.screenshot({ path: process.env.PICS ? path.join(__dirname, 'docs', l === 'bn' ? 'page-bn.png' : 'page.png') : path.join(dir, 'x.png'), fullPage: true }); }
     }
     assert.deepEqual(errs, []); console.log('ALL KIT PAGE TESTS PASSED');
   } finally { await c.close(); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch (e) {} }

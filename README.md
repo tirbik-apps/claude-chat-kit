@@ -10,6 +10,14 @@ To keep your own copy: the green **Code** button, **Download ZIP**, unpack, open
 
 ![The page: a list of tasks, blanks to fill, and the finished text](docs/page.png)
 
+## Or let the AI do it: the skill
+
+As a [skill](skill/chat-kit/SKILL.md) the AI does the kit's work itself: it asks for what is missing in one short message, teaches instead of giving the answer, checks its own facts, and writes the note for a new chat. You fill in nothing.
+
+- **Claude chat, also on the free plan:** download [chat-kit.zip](skill/chat-kit.zip), switch on "Code execution and file creation" in Settings, Capabilities, and [upload it as a skill](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+- **Claude Code or Codex:** give it this page's address and write "install the skill chat-kit from here". By hand: copy the folder `skill/chat-kit` into `~/.claude/skills/` or, for Codex, `~/.agents/skills/`.
+- **ChatGPT:** uploading skills is [for Business, Enterprise, Healthcare and Edu](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). On other plans copy the text into the instructions of a project.
+
 ## Set it up once (about 10 minutes)
 
 1. **Tell Claude who you are.** Settings, then your preferences. Paste [copy/about-me.md](copy/about-me.md) with the blanks filled in. It counts in every chat, so keep it short.
@@ -50,6 +58,6 @@ Passwords, API keys, bank or ID numbers, other people's private messages. Write 
 
 ## Honest note
 
-These texts come from our own work with Claude and from Anthropic's help pages. They have not been measured against other prompts. If one works badly for you, open an issue with what you asked and what came out.
+These texts come from our own work with Claude and from Anthropic's help pages. Neither they nor the skill have been measured against other prompts. If one works badly for you, open an issue with what you asked and what came out.
 
 Written with the help of Claude. MIT license.

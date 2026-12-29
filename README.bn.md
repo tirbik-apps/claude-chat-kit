@@ -10,6 +10,14 @@
 
 ![পাতাটা দেখতে এমন](docs/page-bn.png)
 
+## অথবা AI নিজেই করুক: skill
+
+[skill](skill/chat-kit/SKILL.md) হিসেবে দিলে এই কাজগুলো AI নিজেই করে: যা জানা দরকার ছোট করে জিজ্ঞেস করে, উত্তর বলে না দিয়ে শেখায়, নিজের কথা যাচাই করে, আর নতুন চ্যাটের জন্য নোট লেখে। আপনাকে কোনো ঘর পূরণ করতে হয় না।
+
+- **Claude চ্যাট, ফ্রিতেও:** [chat-kit.zip](skill/chat-kit.zip) নামান। Settings, Capabilities-এ "Code execution and file creation" চালু করুন। তারপর [skill হিসেবে দিন](https://support.claude.com/en/articles/12512180-using-skills-in-claude)।
+- **Claude Code বা Codex:** এই পাতার ঠিকানা দিয়ে লিখুন "install the skill chat-kit from here"।
+- **ChatGPT:** skill দেওয়া যায় [শুধু Business, Enterprise, Healthcare আর Edu-তে](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)। না হলে লেখাটা কপি করে একটা project-এর instructions-এ বসান।
+
 ## একবার সাজিয়ে নিন (প্রায় ১০ মিনিট)
 
 ১. **নিজের কথা জানান।** Settings-এ গিয়ে preferences-এ [copy-bn/about-me.md](copy-bn/about-me.md) পেস্ট করুন। এটা প্রতিটা চ্যাটে গোনা হয়, তাই ছোট রাখুন।

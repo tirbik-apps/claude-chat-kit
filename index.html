@@ -41,17 +41,20 @@ textarea{display:block;width:100%;min-height:48px;border:1px solid var(--edge);b
 #claude{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;font-weight:600}
 #said{display:block;min-height:26px;margin-top:8px;color:var(--soft)}
 .then{border-top:1px solid var(--line);margin-top:14px;padding-top:16px}.then p{margin:4px 0 0}
+#skill{max-width:1232px;margin:24px auto 0}#skill p{margin:0 0 14px;max-width:75ch}#skill ol,#skill ul{margin:16px 0 0;padding-left:22px;max-width:85ch}#skill li{margin:6px 0}#get{display:inline-flex;align-items:center;min-height:44px;padding:8px 22px;border-radius:8px;background:var(--key);color:#fff;font-weight:600;text-decoration:none}#get:hover{background:var(--keyhi)}#read{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;font-weight:600}
+@media(max-width:1280px){#skill{margin:24px 24px 0}}
 a{color:inherit;text-underline-offset:3px}
 footer{padding-top:28px;padding-bottom:48px;color:var(--soft)}footer p{margin:6px 0;max-width:80ch}
 @media(max-width:1020px){main{grid-template-columns:220px minmax(0,1fr)}#msg{grid-column:2;position:static}}
-@media(max-width:700px){header,main,footer{padding-left:14px;padding-right:14px}main{display:block}nav{margin:0 0 16px}nav h2{margin-left:0}#list{display:grid;grid-template-columns:1fr 1fr;gap:8px}#list button{border:1px solid var(--line);background:var(--paper);padding:10px;align-items:flex-start}.sheet{padding:18px;margin-bottom:16px}h1{font-size:23px}}
+@media(max-width:700px){header,main,footer{padding-left:14px;padding-right:14px}#skill{margin:8px 14px 0}main{display:block}nav{margin:0 0 16px}nav h2{margin-left:0}#list{display:grid;grid-template-columns:1fr 1fr;gap:8px}#list button{border:1px solid var(--line);background:var(--paper);padding:10px;align-items:flex-start}.sheet{padding:18px;margin-bottom:16px}h1{font-size:23px}}
 @media(max-width:350px){#list{grid-template-columns:1fr}}
-@media print{nav,#work,header button,.go,footer{display:none}main{display:block}.sheet{border:0;padding:0}}
+@media print{nav,#work,#skill,header button,.go,footer{display:none}main{display:block}.sheet{border:0;padding:0}}
 </style>
 </head>
 <body>
 <header><img src="icon.svg" alt="" width="44" height="44"><div><h1>Claude Chat Kit</h1><p id="sub"></p></div><button id="lang" type="button"></button></header>
 <main><nav aria-labelledby="pick"><h2 id="pick"></h2><div id="list"></div></nav><section class="sheet" id="work"></section><section class="sheet" id="msg"></section></main>
+<section id="skill" class="sheet" aria-labelledby="skillname"></section>
 <footer><p><a id="guide"></a></p><p id="safe"></p><p id="not"></p></footer>
 <script src="kit.js"></script>
 <script src="page.js"></script>

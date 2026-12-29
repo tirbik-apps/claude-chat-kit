@@ -20,6 +20,8 @@
   function draw() {
     const u = K[lang].ui, item = K[lang].items.find(i => i.id === now), v = vals[now] = vals[now] || {}; document.documentElement.lang = lang;
     for (const k of ['sub', 'pick', 'safe', 'not']) $(k).textContent = u[k];
+    const SRC = 'https://github.com/tirbik-apps/claude-chat-kit';
+    $('skill').replaceChildren(el('h2', { id: 'skillname', textContent: u.skill }), el('p', { textContent: u.skillWhy }), el('div', { className: 'go' }, el('a', { id: 'get', href: 'skill/chat-kit.zip', download: 'chat-kit.zip', textContent: u.skillGet }), el('a', { id: 'read', href: SRC + '/blob/main/skill/chat-kit/SKILL.md', textContent: u.skillText })), el('ul', {}, ...u.skillHow.map(t => el('li', { textContent: t }))));
     $('lang').textContent = lang === 'en' ? 'বাংলা' : 'English'; $('guide').textContent = u.open; $('guide').href = 'https://github.com/tirbik-apps/claude-chat-kit/blob/main/' + (lang === 'bn' ? 'README.bn.md' : 'README.md');
     $('list').replaceChildren(...K[lang].items.map(i => { const b = el('button', { type: 'button', id: 'i-' + i.id, onclick: () => { now = i.id; try { history.replaceState(null, '', '#' + now); } catch (e) {} draw(); $('i-' + now).focus({ preventScroll: true }); if (innerWidth <= 700) $(i.blanks.length ? 'work' : 'msg').scrollIntoView(); } }, icon(i.id), i.name); b.setAttribute('aria-pressed', i.id === now); return b; }));
     const put = f => { for (const b of item.blanks) v[b[0]] = f(b); draw(); };

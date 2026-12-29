@@ -7,6 +7,15 @@ for (const [l, dir] of [['en', 'copy'], ['bn', 'copy-bn']]) {
   const D = path.join(__dirname, dir); fs.mkdirSync(D, { recursive: true });
   for (const i of K[l].items) { for (const b of i.blanks) assert(i.text.includes('{' + b[0] + '}'), i.id + ' uses ' + b[0]); const f = path.join(D, i.id + '.md'); if (process.argv[2] === '--check') assert.equal(fs.readFileSync(f, 'utf8').replace(/\r/g, ''), md(i), f + ' is old: run node make.js'); else fs.writeFileSync(f, md(i)); }
 }
+// The skill as a ZIP for the Claude chat: one folder with SKILL.md in it. No compression, a fixed date, so the same text always gives the same file.
+{
+  const src = fs.readFileSync(path.join(__dirname, 'skill/chat-kit/SKILL.md'), 'utf8').replace(/\r/g, ''), head = src.split('---\n')[1]; assert.match(head, /^name: chat-kit$/m); assert(head.match(/^description: (.*)$/m)[1].length <= 1024); assert.deepEqual(head.trim().split('\n').map(l => l.split(':')[0]), ['name', 'description', 'license']); assert(!/[<>]/.test(head));
+  const b = Buffer.from(src), n = Buffer.from('chat-kit/SKILL.md'), crc = require('zlib').crc32(b), h = Buffer.alloc(30), d = Buffer.alloc(46), z = Buffer.alloc(22);
+  h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(0x5c21, 12); h.writeUInt32LE(crc, 14); h.writeUInt32LE(b.length, 18); h.writeUInt32LE(b.length, 22); h.writeUInt16LE(n.length, 26);
+  d.writeUInt32LE(0x02014b50, 0); d.writeUInt16LE(20, 4); d.writeUInt16LE(20, 6); d.writeUInt16LE(0x5c21, 14); d.writeUInt32LE(crc, 16); d.writeUInt32LE(b.length, 20); d.writeUInt32LE(b.length, 24); d.writeUInt16LE(n.length, 28);
+  z.writeUInt32LE(0x06054b50, 0); z.writeUInt16LE(1, 8); z.writeUInt16LE(1, 10); z.writeUInt32LE(46 + n.length, 12); z.writeUInt32LE(30 + n.length + b.length, 16);
+  const zip = Buffer.concat([h, n, b, d, n, z]), f = path.join(__dirname, 'skill/chat-kit.zip'); if (process.argv[2] === '--check') assert(zip.equals(fs.readFileSync(f)), 'the ZIP is old: run node make.js'); else fs.writeFileSync(f, zip);
+}
 assert.equal(K.fill(K.en.items[0], { want: ' ' }), ''); assert(!/Not:|\{/.test(K.fill(K.en.items[0], { want: 'x' })));
 assert.equal(K.fill(K.en.items[0], { want: '$& {who}' }).split('\n')[0], 'I want: $& {who}');
 for (const r of ['README.md', 'README.bn.md']) for (const m of fs.readFileSync(path.join(__dirname, r), 'utf8').matchAll(/\]\((?!https?:)([^)#]+)\)/g)) assert(fs.existsSync(path.join(__dirname, m[1])), r + ' links to ' + m[1]);

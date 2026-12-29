@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Chat Kit: better answers from the free Claude chat</title>
+<meta name="description" content="Fill in a few blanks and copy a clear message for the free Claude chat. English and Bangla, nothing is sent anywhere.">
+<style>
+:root{--desk:#e6e3f0;--paper:#fff;--ink:#221c3a;--soft:#5b5475;--line:#c9c3dd;--key:#4b3696;--mark:#ffe98a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.6 "Segoe UI","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif}
+header,main,footer{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:end;padding-top:28px;padding-bottom:22px}
+h1{margin:0;font-size:32px;line-height:1.15}header p{margin:6px 0 0;color:var(--soft)}
+main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+h2{font-size:19px;margin:0 0 10px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border-radius:6px}
+#lang{border:1px solid var(--soft);background:var(--paper);padding:6px 14px}
+#list{display:flex;flex-direction:column;gap:2px}
+#list button{border:0;background:none;text-align:left;padding:9px 12px}
+#list button:hover{background:#d9d4e8}#list button[aria-pressed=true]{background:var(--key);color:#fff}
+#work{background:var(--paper);padding:26px;border-radius:6px}
+#work>p{margin:0 0 16px;color:var(--soft)}
+label{display:block;font-weight:600;margin:14px 0 4px}
+textarea{width:100%;min-height:48px;border:1px solid var(--soft);border-radius:6px;padding:10px 12px;resize:vertical;field-sizing:content}
+::placeholder{color:#6f6889;opacity:1}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+#text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px;padding:16px;border-left:4px solid var(--key);background:#f5f3fb}
+#text mark{background:var(--mark);color:inherit}
+#text.none{color:var(--soft)}
+#copy{background:var(--key);border:0;color:#fff;padding:8px 20px}#copy:disabled{background:#8d86a6;cursor:default}
+#said{margin-left:12px}
+#work h2{margin-top:28px}
+footer{padding-top:22px;padding-bottom:44px;color:var(--soft)}footer a,main a{color:var(--key)}footer p{margin:6px 0}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:16px}header,main,footer{padding-left:14px;padding-right:14px}#work{padding:18px}#said{display:block;margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header><div><h1>Claude Chat Kit</h1><p id="sub"></p></div><button id="lang" type="button"></button></header>
+<main><nav aria-labelledby="pick"><h2 id="pick"></h2><div id="list"></div></nav><section id="work"></section></main>
+<footer><p><a id="guide"></a></p><p id="safe"></p><p id="not"></p></footer>
+<script src="kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id), vals = {};
+  let lang = /^bn/.test(navigator.language || '') ? 'bn' : 'en', now = K.en.items.some(i => '#' + i.id === location.hash) ? location.hash.slice(1) : 'ask';
+  const el = (t, p, ...k) => { const n = document.createElement(t); Object.assign(n, p); n.append(...k); return n; };
+  // what was typed is marked inside the text, so that one sees what is one's own
+  function show(item) {
+    const v = vals[now] || {}, t = K.fill(item, v), box = $('text'); box.replaceChildren(); box.className = t ? '' : 'none'; $('copy').disabled = !t;
+    if (!t) { box.textContent = K[lang].ui.empty; return; }
+    const lines = item.text.split('\n').filter(l => (l.match(/\{\w+\}/g) || []).every(x => (v[x.slice(1, -1)] || '').trim()));
+    lines.forEach((l, i) => { if (i) box.append('\n'); l.split(/(\{\w+\})/).forEach(s => box.append(/^\{\w+\}$/.test(s) ? el('mark', { textContent: v[s.slice(1, -1)].trim() }) : s)); });
+  }
+  async function copy(item) {
+    const t = K.fill(item, vals[now] || {});
+    try { await navigator.clipboard.writeText(t); } catch (e) { const a = el('textarea', { value: t }); document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); $('copy').focus(); }
+    $('said').textContent = K[lang].ui.copied;
+  }
+  function draw() {
+    const u = K[lang].ui, item = K[lang].items.find(i => i.id === now); document.documentElement.lang = lang;
+    $('sub').textContent = u.sub; $('lang').textContent = lang === 'en' ? 'বাংলা' : 'English'; $('pick').textContent = u.pick; $('guide').textContent = u.open; $('guide').href = 'https://github.com/tirbik-apps/claude-chat-kit/blob/main/' + (lang === 'bn' ? 'README.bn.md' : 'README.md'); $('safe').textContent = u.safe; $('not').textContent = u.not;
+    $('list').replaceChildren(...K[lang].items.map(i => { const b = el('button', { type: 'button', id: 'i-' + i.id, textContent: i.name, onclick: () => { now = i.id; try { history.replaceState(null, '', '#' + now); } catch (e) {} draw(); $('i-' + now).focus({ preventScroll: true }); if (innerWidth <= 760) $('work').scrollIntoView(); } }); b.setAttribute('aria-pressed', i.id === now); return b; }));
+    const v = vals[now] = vals[now] || {};
+    $('work').replaceChildren(el('h2', { textContent: item.name, style: 'margin-top:0' }), el('p', { textContent: item.why }), ...item.blanks.flatMap(b => [el('label', { htmlFor: 'b-' + b[0], textContent: b[1] }), el('textarea', { id: 'b-' + b[0], rows: 1, value: v[b[0]] || '', placeholder: b[2], oninput: e => { v[b[0]] = e.target.value; $('said').textContent = ''; show(item); } })]),
+      el('h2', { textContent: u.text }), el('div', { id: 'text' }), el('button', { type: 'button', id: 'copy', textContent: u.copy, onclick: () => copy(item) }), el('span', { id: 'said', role: 'status' }), el('h2', { textContent: u.then }), el('div', { textContent: item.then }));
+    show(item);
+  }
+  $('lang').onclick = () => { lang = lang === 'en' ? 'bn' : 'en'; draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>

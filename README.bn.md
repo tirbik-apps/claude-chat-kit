@@ -24,8 +24,10 @@
 **Claude Code বা Codex।** এটা পেস্ট করুন, বাকিটা AI করবে:
 
 ```
-Install the skill chat-kit from https://github.com/tirbik-apps/claude-chat-kit (folder skill/chat-kit) into my personal skills. Show me the SKILL.md first.
+Install the skill chat-kit from https://github.com/tirbik-apps/claude-chat-kit (folder skill/chat-kit) into my personal skills. Show me the SKILL.md first. If you are Codex, also add the text of skill/short.md to ~/.codex/AGENTS.md and keep what is there.
 ```
+
+পরীক্ষায় দেখা গেছে, Claude Code নিজেই skill-টা ব্যবহার করে। Codex করে `$chat-kit` লিখলে; বাক্যের শেষ অংশটা দিলে ওটা না লিখলেও প্রশ্নগুলো নিজে থেকে আসে।
 
 **ChatGPT বা অন্য AI।** [ছোট লেখাটা](skill/short.md) একবার ChatGPT-র [custom instructions](https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt)-এ বসান: Settings, "Personalization" (ফোনের অ্যাপে "Customize ChatGPT")। তারপর নতুন সব চ্যাটেই কাজ করবে, ফ্রিতেও। আগে থেকে আপনার লেখা থাকলে মুছবেন না, এটা তার নিচে দিন; ফ্রিতে সব মিলিয়ে ১৫০০ অক্ষর ধরে। চ্যাটের ভেতরে পেস্ট করলে শুধু ওই চ্যাটেই কাজ করে।
 

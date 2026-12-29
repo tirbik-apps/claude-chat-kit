@@ -24,8 +24,10 @@ As a [skill](skill/chat-kit/SKILL.md) the AI does the kit's work itself: it asks
 **Claude Code or Codex.** Paste this, the AI does the rest:
 
 ```
-Install the skill chat-kit from https://github.com/tirbik-apps/claude-chat-kit (folder skill/chat-kit) into my personal skills. Show me the SKILL.md first.
+Install the skill chat-kit from https://github.com/tirbik-apps/claude-chat-kit (folder skill/chat-kit) into my personal skills. Show me the SKILL.md first. If you are Codex, also add the text of skill/short.md to ~/.codex/AGENTS.md and keep what is there.
 ```
+
+Tried on 29 December 2026: Claude Code loads the skill by itself. Codex did so only when asked with `$chat-kit`; with the short text in `AGENTS.md` it asked its question by itself, though it still answered a plain homework sum at once.
 
 By hand: copy the folder `skill/chat-kit` into `~/.claude/skills/` or, for Codex, `~/.codex/skills/`.
 
